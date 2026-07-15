@@ -1,0 +1,46 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-dark-700/50" style="background: rgba(2,6,23,0.8)">
+  <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/" class="text-lg font-semibold text-dark-100 hover:text-accent transition-colors">
+      <span class="gradient-text font-bold">&lt;JB /&gt;</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#skills" class="text-sm text-dark-300 hover:text-accent transition-colors">Skills</a>
+      <a href="#projects" class="text-sm text-dark-300 hover:text-accent transition-colors">Projects</a>
+      <a href="#contact" class="text-sm text-dark-300 hover:text-accent transition-colors">Contact</a>
+      <a href="#contact" class="px-4 py-1.5 rounded-lg border border-accent/30 text-accent text-sm font-medium transition-all duration-300 hover:bg-accent/10 hover:border-accent/60">
+        Contact
+      </a>
+    </div>
+
+    <!-- Mobile menu button -->
+    <button class="md:hidden text-dark-300 hover:text-accent transition-colors" aria-label="Menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<style>
+  nav a {
+    position: relative;
+  }
+  nav a:not(:first-child)::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #06b6d4;
+    transition: width 0.3s ease;
+  }
+  nav a:not(:first-child):hover::after {
+    width: 100%;
+  }
+</style>

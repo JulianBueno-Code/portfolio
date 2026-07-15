@@ -1,0 +1,71 @@
+---
+const projects = [
+  {
+    title: "Agent Orchestrator",
+    tag: "AI · Backend",
+    description: "A multi-agent orchestration system that coordinates autonomous AI agents across distributed environments. Built for complex task decomposition, parallel execution, and state management.",
+    tech: ["Python", "FastAPI", "Redis", "Docker", "LLMs"],
+    status: "Active Development"
+  },
+  {
+    title: "K8s Automation Stack",
+    tag: "DevOps · Infrastructure",
+    description: "Infrastructure-as-code platform automating Kubernetes cluster management, service mesh configuration, and zero-downtime deployments with Ansible and custom operators.",
+    tech: ["Go", "Kubernetes", "Ansible", "Helm", "Terraform"],
+    status: "In Production"
+  },
+  {
+    title: "AI Chat Gateway",
+    tag: "Backend · AI Integration",
+    description: "High-throughput API gateway for LLM providers with intelligent routing, fallback chains, rate limiting, streaming, and token optimization for enterprise deployments.",
+    tech: ["Python", "FastAPI", "WebSockets", "MongoDB", "Docker"],
+    status: "In Production"
+  },
+  {
+    title: "DevOps Pipeline Engine",
+    tag: "DevOps · Automation",
+    description: "Custom CI/CD pipeline engine with dynamic agent allocation, parallel stage execution, artifact management, and integrated testing across multi-cloud targets.",
+    tech: ["Go", "Docker", "Linux", "Shell", "Cloud APIs"],
+    status: "Active Development"
+  }
+];
+---
+
+<section id="projects" class="relative py-32 px-6">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-accent font-mono text-sm mb-2 tracking-widest uppercase text-center">Portfolio</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Featured Projects</h2>
+    <p class="text-dark-400 text-center max-w-xl mx-auto mb-16">
+      A selection of projects spanning backend engineering, infrastructure automation, 
+      and AI-based agentic systems.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      {projects.map((project) => (
+        <div class="glow-card rounded-xl p-6 group cursor-default">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <span class="text-xs font-mono text-accent tracking-wider">{project.tag}</span>
+              <h3 class="text-xl font-semibold text-dark-100 mt-1 group-hover:text-accent transition-colors">
+                {project.title}
+              </h3>
+            </div>
+            <span class="shrink-0 text-[10px] uppercase tracking-widest font-mono text-dark-500 border border-dark-700 rounded-full px-3 py-1">
+              {project.status}
+            </span>
+          </div>
+          <p class="text-dark-400 text-sm leading-relaxed mb-5">
+            {project.description}
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {project.tech.map((t) => (
+              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-dark-800/60 border border-dark-700/30 text-dark-300">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

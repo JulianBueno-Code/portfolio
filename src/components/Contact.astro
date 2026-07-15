@@ -1,0 +1,50 @@
+---
+const contactLinks = [
+  {
+    name: "Email",
+    href: "mailto:julian.bueno.regular@gmail.com",
+    icon: "✉️",
+    value: "julian.bueno.regular@gmail.com"
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/juli%C3%A1n-bueno-b47625203/",
+    icon: "🔗",
+    value: "linkedin.com/in/julián-bueno"
+  },
+  {
+    name: "GitHub",
+    href: "https://github.com/JulianBueno-Code",
+    icon: "💻",
+    value: "github.com/JulianBueno-Code"
+  }
+];
+---
+
+<section id="contact" class="relative py-32 px-6">
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto text-center">
+    <p class="text-accent font-mono text-sm mb-2 tracking-widest uppercase">Contact</p>
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">Let's Build Something</h2>
+    <p class="text-dark-400 max-w-lg mx-auto mb-12 leading-relaxed">
+      I'm always open to discussing new projects, collaborations, 
+      or opportunities in backend engineering and AI systems.
+    </p>
+
+    <div class="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-16">
+      {contactLinks.map((link) => (
+        <a 
+          href={link.href}
+          target={link.href.startsWith("http") ? "_blank" : undefined}
+          rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          class="glow-card rounded-xl p-5 text-center block"
+        >
+          <span class="text-2xl block mb-2">{link.icon}</span>
+          <h3 class="text-sm font-semibold text-dark-200 mb-1">{link.name}</h3>
+          <p class="text-xs text-dark-400 truncate">{link.value}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

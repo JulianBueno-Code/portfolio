@@ -1,0 +1,72 @@
+---
+const skillCategories = [
+  {
+    title: "Backend",
+    icon: "⚙️",
+    skills: [
+      { name: "Python", level: "Expert" },
+      { name: "Go", level: "Advanced" },
+      { name: "FastAPI", level: "Expert" },
+      { name: "Flask", level: "Advanced" },
+      { name: "MongoDB", level: "Advanced" },
+      { name: "REST APIs", level: "Expert" },
+    ]
+  },
+  {
+    title: "DevOps & Infrastructure",
+    icon: "☁️",
+    skills: [
+      { name: "Docker", level: "Expert" },
+      { name: "Kubernetes", level: "Advanced" },
+      { name: "Ansible", level: "Advanced" },
+      { name: "CI/CD", level: "Advanced" },
+      { name: "Linux", level: "Expert" },
+      { name: "Cloud Deploy", level: "Advanced" },
+    ]
+  },
+  {
+    title: "AI & Agentic Systems",
+    icon: "🤖",
+    skills: [
+      { name: "Agentic Workflows", level: "Expert" },
+      { name: "Multi-Agent Systems", level: "Expert" },
+      { name: "Hermes Agent", level: "Expert" },
+      { name: "Claude Code / Codex", level: "Advanced" },
+      { name: "LLM Integration", level: "Expert" },
+    ]
+  }
+];
+---
+
+<section id="skills" class="relative py-32 px-6">
+  <!-- Section background subtle glow -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[150px]"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto">
+    <p class="text-accent font-mono text-sm mb-2 tracking-widest uppercase text-center">Expertise</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Skills &amp; Technologies</h2>
+    <p class="text-dark-400 text-center max-w-xl mx-auto mb-16">
+      Core competencies across the full infrastructure stack — from backend services 
+      to container orchestration and AI agent systems.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {skillCategories.map((cat) => (
+        <div class="glow-card rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-2xl">{cat.icon}</span>
+            <h3 class="text-lg font-semibold text-dark-100">{cat.title}</h3>
+          </div>
+          <div class="space-y-3">
+            {cat.skills.map((skill) => (
+              <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-dark-800/50 border border-dark-700/30">
+                <span class="text-sm font-medium text-dark-200">{skill.name}</span>
+                <span class="text-xs font-mono text-accent">{skill.level}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
