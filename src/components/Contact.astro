@@ -32,17 +32,17 @@ const contactLinks = [
       or opportunities in backend engineering and AI systems.
     </p>
 
-    <div class="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-16">
+    <div class="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-16">
       {contactLinks.map((link) => (
         <a 
           href={link.href}
           target={link.href.startsWith("http") ? "_blank" : undefined}
           rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-          class="glow-card rounded-xl p-5 text-center block"
+          class="glow-card rounded-xl px-4 py-5 text-center block"
         >
           <span class="text-2xl block mb-2">{link.icon}</span>
-          <h3 class="text-sm font-semibold text-dark-200 mb-1">{link.name}</h3>
-          <p class="text-xs text-dark-300 break-all leading-snug">{link.value}</p>
+          <h3 class="text-sm font-semibold text-dark-200 mb-1.5">{link.name}</h3>
+          <p class="text-xs text-dark-300 break-words leading-snug">{link.value}</p>
         </a>
       ))}
     </div>
