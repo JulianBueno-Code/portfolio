@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# contact form messages
+messages/
+
 # macOS-specific files
 .DS_Store
 

@@ -1,4 +1,7 @@
 ---
+import CanvasLiquid from '../components/CanvasLiquid.astro';
+import CanvasBlaze from '../components/CanvasBlaze.astro';
+
 const codeSnippets = [
   "api => async ()",
   "deploy --scale --auto",
@@ -13,6 +16,7 @@ const codePositions = [
 ];
 ---
 
+<CanvasLiquid class="min-h-screen" color={[0.02, 0.35, 0.8]} rainbow={false} distortion={0.25} blend={2}>
 <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-grid">
   <!-- Ambient glow -->
   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-[120px] hero-glow"></div>
@@ -39,10 +43,12 @@ const codePositions = [
     </p>
 
     <div class="flex flex-wrap items-center justify-center gap-4">
-      <a href="#projects" class="group px-8 py-3 rounded-lg bg-accent text-dark-900 font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:bg-accent-dark">
-        See My Work
-        <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-      </a>
+      <CanvasBlaze inline>
+        <a href="#projects" class="group px-8 py-3 rounded-lg bg-accent text-dark-900 font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:bg-accent-dark">
+          See My Work
+          <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </a>
+      </CanvasBlaze>
       <a href="#contact" class="group px-8 py-3 rounded-lg border border-dark-600 text-dark-200 font-medium text-sm transition-all duration-300 hover:border-accent hover:text-accent">
         Get In Touch
       </a>
@@ -74,3 +80,4 @@ const codePositions = [
     </div>
   </div>
 </section>
+</CanvasLiquid>

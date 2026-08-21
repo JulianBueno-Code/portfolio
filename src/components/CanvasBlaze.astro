@@ -1,0 +1,42 @@
+---
+/** CanvasUI Blaze — fire sparks, smoke, and heat distortion rising from the bottom. */
+interface Props { class?: string; inline?: boolean }
+const { class: className = "", inline = false } = Astro.props;
+---
+
+<div class="relative {inline ? 'inline-flex' : ''} {className}">
+  <div class="relative z-10"><slot /></div>
+  <canvas id="blaze-output" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+</div>
+
+<script>
+  (async () => {
+    const { createBlaze } = await import("../components/canvasui/BlazeVanilla.ts");
+    const output = document.getElementById("blaze-output");
+    if (!output) return;
+
+    output.width = output.clientWidth * (window.devicePixelRatio || 1);
+    output.height = output.clientHeight * (window.devicePixelRatio || 1);
+
+    const content = output.parentElement?.querySelector(".relative.z-10");
+
+    const instance = createBlaze(
+      { source: output, content, output },
+      {
+        height: 0.6,
+        speed: 1,
+        sparks: 0.6,
+        smoke: 0.4,
+        glow: 1.5,
+        sparkColor: [0.06, 0.71, 0.83],
+        smokeColor: [0.02, 0.35, 0.5],
+      }
+    );
+
+    new ResizeObserver(() => {
+      output.width = output.clientWidth * (window.devicePixelRatio || 1);
+      output.height = output.clientHeight * (window.devicePixelRatio || 1);
+      instance?.resize();
+    }).observe(output.parentElement!);
+  })();
+</script>

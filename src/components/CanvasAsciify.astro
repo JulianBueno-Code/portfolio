@@ -1,0 +1,46 @@
+---
+/** CanvasUI Asciify — ASCII lens that redraws the page around the cursor. */
+interface Props {
+  class?: string;
+  charset?: "ascii" | "blocks" | "binary";
+}
+
+const { class: className = "", charset = "ascii" } = Astro.props;
+---
+
+<div class="relative {className}">
+  <div class="relative z-10"><slot /></div>
+  <canvas id="asciify-output" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+</div>
+
+<script>
+  (async () => {
+    const { createAsciify } = await import("../components/canvasui/AsciifyVanilla.ts");
+    const output = document.getElementById("asciify-output");
+    if (!output) return;
+
+    output.width = output.clientWidth * (window.devicePixelRatio || 1);
+    output.height = output.clientHeight * (window.devicePixelRatio || 1);
+
+    const content = output.parentElement?.querySelector(".relative.z-10");
+
+    const instance = createAsciify(
+      { source: output, content, output },
+      {
+        charset: "ascii",
+        radius: 0.5,
+        scale: 3,
+        contrast: 1,
+        strength: 0.9,
+        baseStrength: 0,
+        glow: 0.3,
+      }
+    );
+
+    new ResizeObserver(() => {
+      output.width = output.clientWidth * (window.devicePixelRatio || 1);
+      output.height = output.clientHeight * (window.devicePixelRatio || 1);
+      instance?.resize();
+    }).observe(output.parentElement!);
+  })();
+</script>
