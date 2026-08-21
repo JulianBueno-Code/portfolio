@@ -1,4 +1,6 @@
 ---
+import CanvasAsciify from '../components/CanvasAsciify.astro';
+
 const skillCategories = [
   {
     title: "Backend",
@@ -38,6 +40,7 @@ const skillCategories = [
 ];
 ---
 
+<CanvasAsciify charset="ascii">
 <section id="skills" class="relative py-32 px-6">
   <!-- Section background subtle glow -->
   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[150px]"></div>
@@ -70,3 +73,4 @@ const skillCategories = [
     </div>
   </div>
 </section>
+</CanvasAsciify>

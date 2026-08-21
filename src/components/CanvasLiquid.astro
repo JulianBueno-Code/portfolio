@@ -1,0 +1,55 @@
+---
+/** CanvasUI Liquid — fluid simulation overlay. */
+interface Props {
+  class?: string;
+  color?: [number, number, number];
+  rainbow?: boolean;
+  distortion?: number;
+  blend?: number;
+}
+
+const {
+  class: className = "",
+  color = [0.02, 0.71, 0.83],
+  rainbow = false,
+  distortion = 0.3,
+  blend = 3,
+} = Astro.props;
+---
+
+<div class="relative {className}">
+  <div class="relative z-10"><slot /></div>
+  <canvas id="liquid-output" class="absolute inset-0 w-full h-full pointer-events-none z-20" style="mix-blend-mode: screen;"></canvas>
+</div>
+
+<script>
+  (async () => {
+    const { createLiquid } = await import("../components/canvasui/LiquidVanilla.ts");
+    const output = document.getElementById("liquid-output");
+    if (!output) return;
+
+    output.width = output.clientWidth * (window.devicePixelRatio || 1);
+    output.height = output.clientHeight * (window.devicePixelRatio || 1);
+
+    const content = output.parentElement?.querySelector(".relative.z-10");
+
+    const instance = createLiquid(
+      { source: output, content, output },
+      {
+        color: [0.02, 0.35, 0.8],
+        rainbow: false,
+        distortion: 0.25,
+        blend: 2,
+        intensity: 1.5,
+        curl: 1.5,
+        densityDissipation: 0.97,
+      }
+    );
+
+    new ResizeObserver(() => {
+      output.width = output.clientWidth * (window.devicePixelRatio || 1);
+      output.height = output.clientHeight * (window.devicePixelRatio || 1);
+      instance?.resize();
+    }).observe(output.parentElement!);
+  })();
+</script>

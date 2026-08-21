@@ -1,0 +1,34 @@
+---
+/** CanvasUI Clouds — procedural fog that drifts over content, parted by cursor. */
+interface Props { class?: string }
+const { class: className = "" } = Astro.props;
+---
+
+<div class="relative {className}">
+  <div class="relative z-10"><slot /></div>
+  <canvas id="clouds-output" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+</div>
+
+<script>
+  (async () => {
+    const { createClouds } = await import("../components/canvasui/CloudsVanilla.ts");
+    const output = document.getElementById("clouds-output");
+    if (!output) return;
+
+    output.width = output.clientWidth * (window.devicePixelRatio || 1);
+    output.height = output.clientHeight * (window.devicePixelRatio || 1);
+
+    const content = output.parentElement?.querySelector(".relative.z-10");
+
+    const instance = createClouds(
+      { source: output, content, output },
+      { color: "auto", opacity: 0.4, cover: 0.15, density: 2.5, speed: 0.4, quality: 0.6 }
+    );
+
+    new ResizeObserver(() => {
+      output.width = output.clientWidth * (window.devicePixelRatio || 1);
+      output.height = output.clientHeight * (window.devicePixelRatio || 1);
+      instance?.resize();
+    }).observe(output.parentElement!);
+  })();
+</script>
